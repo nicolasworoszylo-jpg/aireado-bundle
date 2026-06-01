@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "name": "ai-layer",
+  "description": "Make any website AI-friendly in one command.",
+  "url": "https://ai-layer.dev",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "skills": [
+    {
+      "id": "search_content",
+      "name": "Search site content",
+      "description": "Full-text search across all pages on this website",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text",
+        "data"
+      ]
+    },
+    {
+      "id": "get_page",
+      "name": "Get page content",
+      "description": "Retrieve clean Markdown content of any page by URL",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text",
+        "data"
+      ]
+    },
+    {
+      "id": "list_pages",
+      "name": "List all pages",
+      "description": "Get a structured list of all pages on this website",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text",
+        "data"
+      ]
+    }
+  ],
+  "endpoints": {
+    "mcp": "https://ai-layer.dev/mcp",
+    "a2a": "https://ai-layer.dev/.well-known/agent-card.json",
+    "llmsTxt": "https://ai-layer.dev/llms.txt"
+  }
+}

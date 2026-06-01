@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "name": "Aireado",
+  "description": "Two local-first tools: LLM-Lens measures how AI reads your site, ai-layer fixes it. Prove your site gets read and cited by AI.",
+  "url": "https://aireado.com",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "skills": [
+    {
+      "id": "search_content",
+      "name": "Search site content",
+      "description": "Full-text search across all pages on this website",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text",
+        "data"
+      ]
+    },
+    {
+      "id": "get_page",
+      "name": "Get page content",
+      "description": "Retrieve clean Markdown content of any page by URL",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text",
+        "data"
+      ]
+    },
+    {
+      "id": "list_pages",
+      "name": "List all pages",
+      "description": "Get a structured list of all pages on this website",
+      "inputModes": [
+        "text"
+      ],
+      "outputModes": [
+        "text",
+        "data"
+      ]
+    }
+  ],
+  "endpoints": {
+    "mcp": "https://aireado.com/mcp",
+    "a2a": "https://aireado.com/.well-known/agent-card.json",
+    "llmsTxt": "https://aireado.com/llms.txt"
+  }
+}

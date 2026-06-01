@@ -1,0 +1,7 @@
+# Aireado
+
+> Two local-first tools that make any website readable and citable by AI: LLM-Lens measures how ChatGPT/Claude/Perplexity see, understand and cite your page; ai-layer fixes the structure. $0 to run, no SaaS. Prove it, then fix it.
+
+## Products
+- [LLM-Lens](https://github.com/nicolasworoszylo-jpg): Measures AI visibility, comprehension and citation-worthiness with a local LLM judge. Free, local.
+- [ai-layer](https://www.npmjs.com/package/ai-layer): Generates llms.txt, agent-card, MCP server, JSON-LD and a 0-100 audit. MIT core, Pro 49 USD, Team 199 USD.

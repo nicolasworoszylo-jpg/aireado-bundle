@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | ai-layer</title>
+<meta name="description" content="How ai-layer handles personal data under the GDPR. The tool runs on your own infrastructure and sends us nothing; the website collects almost nothing.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ai-layer.dev/privacy">
+<style>
+  :root{--bg:#0b0b0c;--card:#131316;--line:rgba(255,255,255,.09);--fg:#f3f1ea;--muted:#9b9ba6;--lime:#c8ff5e;
+    --sans:'Satoshi',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.7;font-weight:500}
+  a{color:var(--lime)}
+  .wrap{max-width:760px;margin:0 auto;padding:64px 24px 96px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px;font-size:14px;color:var(--muted)}
+  .top a{color:var(--muted)} .top a:hover{color:var(--fg)}
+  h1{font-size:40px;letter-spacing:-.03em;font-weight:900;margin-bottom:6px}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:36px}
+  h2{font-size:21px;letter-spacing:-.01em;margin:36px 0 10px;font-weight:700}
+  p,li{color:#d9d8d2;font-size:16px} p{margin:10px 0}
+  ul{margin:10px 0 10px 22px} li{margin:6px 0}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0;font-size:15px;color:var(--muted)}
+  strong{color:var(--fg)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/">&larr; ai-layer</a><span>Privacy</span></div>
+  <h1>Privacy Policy</h1>
+  <div class="meta">Version 1.0, last updated 29 May 2026</div>
+
+  <div class="note">In short: <strong>ai-layer runs entirely on your own infrastructure</strong>, your machine, CI or edge, and sends us nothing: no telemetry, no account, no usage data. This website is a static marketing page. The only personal data we ever process is what you give us when you buy a license or email us.</div>
+
+  <h2>1. Who is the controller</h2>
+  <p>The controller within the meaning of the GDPR (Regulation (EU) 2016/679) is <strong>Aireado (an independent project operated by Nicolas Woroszylo)</strong>, [registered address], Gdansk, Poland. [NIP / company number]. Contact: <a href="mailto:[contact email]">[contact email]</a>.</p>
+  <div class="note">Bracketed fields must be completed with the registered legal details before this page goes live.</div>
+
+  <h2>2. The product does not collect your data</h2>
+  <p>ai-layer is an npm package that executes on your own infrastructure. It makes no network calls to us, contains no analytics or telemetry, and never transmits the pages you audit, generate or transform. Pro license keys are verified offline with an embedded public key, so even license checks involve no server of ours.</p>
+
+  <h2>3. What the website processes</h2>
+  <table>
+    <tr><th>Data</th><th>Purpose</th><th>Legal basis</th><th>Retention</th></tr>
+    <tr><td>Server/access logs (IP, user-agent, timestamp)</td><td>Serve the site, security</td><td>Art. 6(1)(f) legitimate interest</td><td>Per hosting provider, short-term</td></tr>
+    <tr><td>Email + order data (on purchase)</td><td>Deliver the license key, invoicing, support</td><td>Art. 6(1)(b) contract</td><td>As required by tax law</td></tr>
+    <tr><td>Email content (if you contact us)</td><td>Answer your message</td><td>Art. 6(1)(f) legitimate interest</td><td>Until resolved</td></tr>
+  </table>
+  <p>We run no advertising or analytics cookies (see the <a href="/cookies">Cookie Policy</a>) and make no automated decisions with legal effect.</p>
+
+  <h2>4. Processors and third parties</h2>
+  <ul>
+    <li><strong>Vercel</strong>, hosting and access logs. <a href="https://vercel.com/legal/privacy-policy">policy</a>.</li>
+    <li><strong>Polar</strong>, payments as Merchant of Record; an independent controller for checkout data. <a href="https://polar.sh/legal/privacy">policy</a>.</li>
+    <li><strong>Resend</strong>, sends your license-key email (processor). <a href="https://resend.com/legal/privacy-policy">policy</a>.</li>
+    <li><strong>Fonts</strong>, self-hosted on our own domain; no third-party font CDN is contacted.</li>
+  </ul>
+  <p>Any transfer outside the EEA relies on the Standard Contractual Clauses or an adequacy decision.</p>
+
+  <h2>5. Your rights</h2>
+  <p>Under the GDPR you may access, rectify, erase, restrict or object to processing, request portability, and withdraw consent. Email <a href="mailto:[contact email]">[contact email]</a>. You may also complain to the Polish supervisory authority (Prezes UODO, ul. Stawki 2, 00-193 Warsaw).</p>
+
+  <h2>6. Changes</h2>
+  <p>We may update this policy; the version and date above reflect the current one.</p>
+
+  <footer>ai-layer, <a href="/">home</a> &middot; <a href="/cookies">Cookie Policy</a></footer>
+</div>
+</body>
+</html>

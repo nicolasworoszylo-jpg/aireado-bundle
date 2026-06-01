@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raport gotowości na AI - twoj-klient.pl</title>
+<style>
+:root{--accent:#0b5a3a;--band:#16a34a;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:40px 24px 80px}
+header.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}
+.logo{height:34px;width:auto}.logo-text{font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--accent)}
+.meta{color:var(--muted);font-size:13px;text-align:right}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;margin:18px 0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.hero{display:flex;align-items:center;gap:28px}
+.hero .ring{flex:0 0 132px}
+.hero h1{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+.hero .url{color:var(--muted);font-size:14px;word-break:break-all;margin:0 0 10px}
+.verdict{font-size:17px;margin:0;font-weight:500}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:999px;color:#fff;background:var(--band)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-top:22px}
+.metric{border:1px solid var(--line);border-radius:12px;padding:14px}
+.metric .n{font-size:26px;font-weight:700;line-height:1}.metric .l{color:var(--muted);font-size:12px;margin-top:6px;text-transform:uppercase;letter-spacing:.03em}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 16px}
+.proof{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.proof .b,.proof .a{text-align:center;flex:1;min-width:90px}
+.proof .num{font-size:40px;font-weight:800;line-height:1}
+.proof .arrow{font-size:28px;color:var(--muted)}
+.proof .delta{font-weight:800;font-size:20px;color:#16a34a}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.cmp th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.cmp tr.you{background:color-mix(in srgb,var(--accent) 8%,#fff);font-weight:600}
+.cmp .pill{display:inline-block;min-width:34px;text-align:center;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700}
+.rec{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rec:last-child{border-bottom:0}
+.rec .p{flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.rec .sev{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.chg li{margin:6px 0}
+.embed{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.clean{font-size:18px;font-weight:600;color:#16a34a}
+footer{color:var(--muted);font-size:12.5px;margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+footer a{color:var(--accent)}
+@media print{body{background:#fff}.card{box-shadow:none;break-inside:avoid}.wrap{padding:0}}
+@media(max-width:560px){.hero{flex-direction:column;text-align:center}.meta{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <div><span class="logo-text">Twoje Studio</span></div>
+    <div class="meta">Raport gotowości na AI<br>2026-06-01</div>
+  </header>
+
+  <section class="card hero">
+    <div class="ring"><svg viewBox="0 0 132 132" width="132" height="132" role="img" aria-label="87 of 100">
+    <circle cx="66" cy="66" r="56" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+    <circle cx="66" cy="66" r="56" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round"
+      stroke-dasharray="351.9" stroke-dashoffset="45.7" transform="rotate(-90 66 66)"/>
+    <text x="66" y="62" text-anchor="middle" font-size="34" font-weight="800" fill="#0f172a">87</text>
+    <text x="66" y="84" text-anchor="middle" font-size="12" fill="#64748b">/ 100</text>
+  </svg></div>
+    <div>
+      <h1>Raport gotowości na AI</h1>
+      <p class="url">https://twoj-klient.pl</p>
+      <p class="verdict"><span class="tag">Gotowe</span> AI assistants can read, understand and cite this page.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Rozbicie wyniku</h2>
+    <div class="metrics"><div class="metric"><div class="n">87</div><div class="l">Struktura</div></div></div>
+    <p style="color:var(--muted);font-size:13px;margin:16px 0 0">Podstawa wyniku: audyt strukturalny HTML, który faktycznie dostaje crawler AI.</p>
+  </section>
+
+  <section class="card">
+    <h2>Dowód: przed i po</h2>
+    <div class="proof">
+      <div class="b"><div class="num" style="color:#dc2626">34</div><div class="l" style="color:var(--muted);font-size:12px">przed</div></div>
+      <div class="arrow">&rarr;</div>
+      <div class="a"><div class="num" style="color:#16a34a">87</div><div class="l" style="color:var(--muted);font-size:12px">po</div></div>
+      <div class="delta">+53 pkt</div>
+    </div>
+    <ul class="chg" style="margin-top:18px"><li>Wrap the primary content in a &lt;main&gt; element so AI can find it.</li><li>Likely a client-rendered SPA - AI crawlers do not run JavaScript and may see almost nothing. Add SSR or prerendering.</li><li>Add Schema.org JSON-LD (ai-layer injects WebSite/Organization/FAQ automatically).</li><li>Add concrete statistics/numbers - raises AI citation likelihood (+41%).</li></ul>
+  </section>
+  <section class="card">
+    <h2>Ty kontra konkurencja</h2>
+    <p style="margin:0 0 14px;font-weight:500">Jesteś na #4 z 4. Lider prowadzi o 46 pkt.</p>
+    <table class="cmp"><thead><tr><th>#</th><th>Strona</th><th>Wynik</th></tr></thead><tbody><tr class="">
+    <td>#1</td>
+    <td>rywal-c.pl</td>
+    <td><span class="pill" style="background:#16a34a">80</span></td>
+  </tr><tr class="">
+    <td>#2</td>
+    <td>rywal-a.pl</td>
+    <td><span class="pill" style="background:#ca8a04">71</span></td>
+  </tr><tr class="">
+    <td>#3</td>
+    <td>rywal-b.pl</td>
+    <td><span class="pill" style="background:#ca8a04">64</span></td>
+  </tr><tr class="you">
+    <td>#4</td>
+    <td>twoj-klient.pl <span style="color:var(--accent)">(Ty)</span></td>
+    <td><span class="pill" style="background:#dc2626">34</span></td>
+  </tr></tbody></table>
+  </section>
+
+  <section class="card">
+    <h2>Napraw w pierwszej kolejności</h2>
+    <div class="rec">
+    <div class="p">2</div>
+    <div><div class="sev">warning</div>Publish /llms.txt (run: npx ai-layer generate).</div>
+  </div><div class="rec">
+    <div class="p">3</div>
+    <div><div class="sev">warning &middot; 2x</div>Add alt text to images so AI understands visual content.</div>
+  </div><div class="rec">
+    <div class="p">3</div>
+    <div><div class="sev">warning</div>Publish /.well-known/agent-card.json (run: npx ai-layer generate).</div>
+  </div>
+  </section>
+
+  <section class="card">
+    <h2>Co zmieniliśmy</h2>
+    <ul class="chg"><li>Wrap the primary content in a &lt;main&gt; element so AI can find it.</li><li>Likely a client-rendered SPA - AI crawlers do not run JavaScript and may see almost nothing. Add SSR or prerendering.</li><li>Add Schema.org JSON-LD (ai-layer injects WebSite/Organization/FAQ automatically).</li><li>Add concrete statistics/numbers - raises AI citation likelihood (+41%).</li></ul>
+  </section>
+  <section class="card">
+    <h2>Pochwal się wynikiem</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Osadź ten badge na stronie, by pokazać gotowość na AI.</p>
+    <div class="embed">&lt;a href="https://aireado.com/r/twoj-klient"&gt;&lt;img src="https://aireado.com/r/twoj-klient.svg" alt="AI Readiness 87/100"&gt;&lt;/a&gt;</div>
+  </section>
+
+  <footer>
+    Metoda: pobieramy stronę tak jak crawler AI, mierzymy co odczyta, zrozumie i zacytuje, a każdą lukę mapujemy na konkretną poprawkę.<br>
+    Gwarancja: jeśli poprawka nie podnosi wyniku, nie wchodzi.<br>
+    Zmierzone i zweryfikowane przez <a href="https://aireado.com">Aireado</a> - lokalnie, prywatnie, dane nie opuszczają maszyny.
+  </footer>
+</div>
+</body>
+</html>

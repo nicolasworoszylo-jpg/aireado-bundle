@@ -1,0 +1,13 @@
+# ai-layer
+
+> Open-source npm tool that makes any website readable by AI assistants and agents: llms.txt, A2A agent-card, MCP server, JSON-LD and a 0-100 audit. Self-hosted, MIT core.
+
+## Product
+- [Home](https://ai-layer.dev/): What ai-layer does, features, pricing.
+- [GitHub](https://github.com/nicolasworoszylo-jpg/ai-layer): Source, docs, issues.
+- [npm](https://www.npmjs.com/package/ai-layer): Install the package.
+
+## Pricing
+- Free (MIT): audit, llms.txt, agent-card, MCP, middleware, CI gate.
+- Pro ($49 one-time/site): generate --full, audit --json, full Schema.org, presets.
+- Team ($199): unlimited sites, white-label reports.

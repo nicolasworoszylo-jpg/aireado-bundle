@@ -1,0 +1,20 @@
+{
+    "_comment": "Copy to promos.json (gitignored) and edit. comp = free license of tier; percent = mirror as a Polar/Stripe coupon. exp is unix seconds; maxUses caps redemptions.",
+    "LAUNCH-PRO-FREE": {
+        "kind": "comp",
+        "tier": "pro",
+        "maxUses": 50,
+        "note": "Show HN / Product Hunt launch comps"
+    },
+    "PARTNER-TEAM": {
+        "kind": "comp",
+        "tier": "team",
+        "maxUses": 5,
+        "note": "agency partners"
+    },
+    "EARLYBIRD30": {
+        "kind": "percent",
+        "value": 30,
+        "note": "30% off, set as a coupon in Polar/Stripe too"
+    }
+}

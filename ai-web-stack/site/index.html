@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aireado: see what AI sees, ship what it cites</title>
+<meta name="description" content="Two local-first tools that work together: LLM-Lens measures how ChatGPT, Claude and Perplexity actually read, understand and cite your site; ai-layer fixes the structure they need. $0 to run, no SaaS.">
+<link rel="canonical" href="https://aireado.com/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aireado: see what AI sees, ship what it cites">
+<meta property="og:description" content="LLM-Lens measures how AI reads your site. ai-layer fixes it. Two local-first tools, one loop. $0 to run, no SaaS.">
+<meta property="og:url" content="https://aireado.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://aireado.com/og.svg">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate" hreflang="en" href="https://aireado.com/">
+<link rel="alternate" hreflang="de" href="https://aireado.com/de/">
+<link rel="alternate" hreflang="pl" href="https://aireado.com/pl/">
+<link rel="alternate" hreflang="x-default" href="https://aireado.com/">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/f0.woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Aireado",
+  "url": "https://aireado.com",
+  "description": "Two local-first tools that make any website readable by AI: LLM-Lens measures comprehension, ai-layer fixes structure.",
+  "publisher": { "@type": "Organization", "name": "Aireado", "url": "https://github.com/nicolasworoszylo-jpg" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Aireado products",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareApplication", "name": "LLM-Lens", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS / Node + Python", "description": "Measures how AI assistants see, extract, understand and cite a web page, with a local LLM judge.", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } },
+    { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareApplication", "name": "ai-layer", "applicationCategory": "DeveloperApplication", "operatingSystem": "Node.js >= 18", "description": "Makes any website AI-friendly: fixes the semantic HTML structure and Schema.org JSON-LD that AI crawlers read, flags client-rendered pages they cannot see, raises citation-worthiness, and produces a 0-100 audit with a white-label client report.", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How do LLM-Lens and ai-layer work together?", "acceptedAnswer": { "@type": "Answer", "text": "LLM-Lens measures how AI reads, understands and cites your page and tells you what is wrong. ai-layer fixes the structural causes - llms.txt, agent-card, MCP, JSON-LD and semantic HTML - then a CI gate keeps it from regressing. Measure, fix, measure again." } },
+    { "@type": "Question", "name": "Do these tools send my data anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Both run entirely on your own machine. LLM-Lens uses local models via Ollama with zero external API calls; ai-layer runs on your infra or CI. No SaaS, no account, no telemetry." } },
+    { "@type": "Question", "name": "Why does AI not see my React site?", "acceptedAnswer": { "@type": "Answer", "text": "Major AI crawlers do not execute JavaScript. A client-rendered SPA serves them an empty shell. LLM-Lens render-diff measures how much content AI sees versus a browser, and ai-layer plus SSR fixes the gap." } }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <nav class="wrap nav-in" aria-label="Primary">
+    <a class="brand" href="/"><span class="mk" aria-hidden="true"><i></i><i></i></span> Aireado</a>
+    <button class="navtoggle" aria-label="Menu" aria-controls="nav" aria-expanded="false" onclick="var n=document.getElementById('nav');this.setAttribute('aria-expanded',n.classList.toggle('open'))">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-links" id="nav">
+      <a href="#how">How it works</a>
+      <a href="#products">Products</a>
+      <a href="#agencies">For agencies</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="/de/">DE</a>
+      <a href="/pl/">PL</a>
+      <a class="btn btn-primary" href="#pricing">Get the stack</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" style="border-top:none">
+    <div class="wrap hero-grid">
+      <div class="rv in">
+        <span class="tagchip"><b>2 tools</b> &middot; local-first &middot; $0 to run</span>
+        <h1>See what AI <em class="b">sees</em>.<br>Ship what it <em class="l">cites</em>.</h1>
+        <p class="sub">AI assistants read your markup, not your pixels, and most never run your JavaScript. <b>LLM-Lens</b> measures how ChatGPT, Claude and Perplexity see, understand and cite your page. <b>ai-layer</b> fixes the structure they need.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#products">Explore the tools
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/nicolasworoszylo-jpg">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+            GitHub</a>
+        </div>
+        <p class="trust">brew/npm install &rarr; aiweb report your-site.com</p>
+      </div>
+
+      <div class="stage rv in">
+        <div class="term" role="img" aria-label="Example aiweb report output">
+          <div class="term-bar"><i></i><i></i><i></i><span>aiweb report</span></div>
+<pre><span class="p">$</span> <span class="l">aiweb report https://your-site.com</span>
+
+<span class="p">AI Readiness</span>  <span class="w">31/100</span>  <span class="d">(WEAK)</span>
+  <span class="c">visibility</span>     18   SPA shell, AI sees 4%
+  <span class="c">comprehension</span>  22   model cannot summarize
+
+<span class="p">$</span> <span class="l">aiweb fix --url=https://your-site.com</span>
+  <span class="l">+ structure  + JSON-LD  + render fix</span>
+
+<span class="p">$</span> <span class="l">aiweb prove --before b.json --after a.json --html</span>
+<span class="p">AI Readiness</span>  <span class="w">31</span> <span class="l">&rarr; 92</span>  <span class="d">(+61, report.html)</span></pre>
+        </div>
+        <div class="gauge" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/>
+            <circle id="ring" cx="50" cy="50" r="42" fill="none" stroke="var(--lime)" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="21"/>
+          </svg>
+          <span class="num" id="gnum">92</span>
+          <span class="cap">readiness</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="eyebrow">the loop</span>
+        <h2>Diagnose, fix, <em>prove</em>, in three commands</h2>
+        <p class="lead">No dashboard to log into. Both tools run on your machine and print results you can act on.</p>
+      </div>
+      <div class="loop">
+        <div class="step cool rv"><span class="edge"></span><span class="ix">01 / measure</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <h3>LLM-Lens</h3><p>Is your content visible to AI? Does it understand it? Will it cite you? A 0-100 score from a local LLM judge.</p>
+        </div>
+        <div class="step rv"><span class="edge"></span><span class="ix">02 / fix</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 1-5 5L4 17v3h3l5.7-5.7a4 4 0 0 0 5-5l-2.1 2.1-2.8-.7-.7-2.8 2.3-1.9z"/></svg>
+          <h3>ai-layer</h3><p>Fix the semantic HTML and Schema.org JSON-LD the score flagged, flag SPA render gaps, and raise citation-worthiness.</p>
+        </div>
+        <div class="step cool rv"><span class="edge"></span><span class="ix">03 / re-measure</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v4h-4"/></svg>
+          <h3>Prove it</h3><p>Run LLM-Lens again to confirm comprehension rose, then gate it in CI so it never regresses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="eyebrow">two products</span>
+        <h2>One <em>measures</em>. One <em>fixes</em>.</h2>
+      </div>
+      <div class="products">
+        <article class="prod lens rv">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6M11 8v6" opacity=".5"/></svg>
+          <span class="role">diagnose / measure</span>
+          <h3>LLM-Lens</h3>
+          <p class="tl">See your page the way an AI model does, and find out if it understands it.</p>
+          <div class="cmd"><span class="c">llm-lens</span> https://your-site.com --vision --md</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span><b>Render-diff</b>, how much content AI sees vs a browser. Catches SPAs that serve an empty shell.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span><b>Local LLM judge</b> scores comprehension and hallucination risk, the thing no other tool measures.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span>5-factor score: visibility (gate), extractability, structure, comprehension, citation.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span>100% local via Ollama. Nothing leaves your machine.</span></li>
+          </ul>
+          <div class="foot"><span class="ptag">Free, local</span>
+            <a class="btn btn-ghost" href="https://github.com/nicolasworoszylo-jpg">Get LLM-Lens</a></div>
+        </article>
+
+        <article class="prod layer rv">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4" opacity=".55"/></svg>
+          <span class="role">fix / ship</span>
+          <h3>ai-layer</h3>
+          <p class="tl">Add the layer AI needs, in one command, to a site you already have.</p>
+          <div class="cmd"><span class="l">npx ai-layer</span> install --url=https://your-site.com</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span>Fixes the <b>structure AI parses</b>: one h1, real main/nav, labeled inputs, semantic HTML in place.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span>Injects Schema.org <b>JSON-LD</b> and raises <b>citation-worthiness</b> (the Princeton KDD 2024 levers).</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span>0-100 audit with exact fixes, a <b>plain-language changelog</b> for your dev, and a <b>CI gate</b> so it never regresses.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span>Drop-in middleware for Next.js, Express, Vercel Edge, Cloudflare. Plus agent-card, MCP and llms.txt for dev agents.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span>MIT core, self-hosted. No SaaS, no account, no telemetry.</span></li>
+          </ul>
+          <div class="foot"><span class="ptag">Free core &middot; Pro $49</span>
+            <a class="btn btn-ghost" href="https://www.npmjs.com/package/ai-layer">Get ai-layer</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR AGENCIES -->
+  <section id="agencies">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="eyebrow">built for agencies</span>
+        <h2>Buy once. Audit <em>every</em> client. Resell forever.</h2>
+        <p class="lead">Cloud AI-visibility suites meter you per prompt and per domain at $400-828 a month, and your clients' URLs leave for someone else's servers. Aireado runs on your machine: unlimited sites, nothing leaves the building, a deliverable you put your own logo on.</p>
+      </div>
+      <div class="loop">
+        <div class="step rv"><span class="edge"></span><span class="ix">01 / deliverable</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h7" opacity=".6"/></svg>
+          <h3>White-label report</h3><p>A client-ready HTML/PDF report with your brand, your accent, your logo. The thing you hand the client and bill for. One command: <code style="font-family:var(--mono);font-size:12px;color:var(--lime)">aiweb report url --html --brand="Studio"</code></p>
+        </div>
+        <div class="step cool rv"><span class="edge"></span><span class="ix">02 / proof</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 7-7M14 8h5v5" opacity=".9"/></svg>
+          <h3>Before &rarr; after</h3><p>Show the client 38 &rarr; 86 with a plain-language list of what you fixed. Retention and upsell in one page. The score went up, and you can prove it.</p>
+        </div>
+        <div class="step rv"><span class="edge"></span><span class="ix">03 / leverage</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18V8M10 18V5M16 18v-7M22 18H2"/></svg>
+          <h3>Competitor gap</h3><p>"You: 38. Your three rivals: 71, 64, 80." Batch every competitor for free, locally, into the same report. Gap-selling that closes deals.</p>
+        </div>
+      </div>
+      <div class="cta-row rv" style="margin-top:32px">
+        <a class="btn btn-primary" href="#pricing">See the Agency plan
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <span class="trust" style="align-self:center">unlimited client sites &middot; resell rights &middot; data stays local</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section id="why">
+    <div class="wrap statement rv">
+      <span class="eyebrow">why it matters</span>
+      <p style="margin-top:18px">Across hundreds of millions of crawler fetches, AI bots ran <em>effectively no JavaScript</em>. A client-rendered SPA hands them an empty shell, your content is invisible in AI answers no matter how good it is.</p>
+      <p class="small">LLM-Lens proves the gap. ai-layer closes it. Both are local-first and cost nothing to run, while cloud AI-visibility suites start at $499-699 a month.</p>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section id="proof">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="eyebrow">reproducible</span>
+        <h2>Most top sites are <em>not</em> AI-ready</h2>
+        <p class="lead">A snapshot from May 2026. Run the same audit on any of them: <code style="font-family:var(--mono);font-size:13px;color:var(--lime)">npx ai-layer audit &lt;url&gt;</code></p>
+      </div>
+      <div class="board rv">
+        <div class="row h"><div>Site</div><div>Score</div><div>What's missing</div></div>
+        <div class="row"><div class="nm">A site running ai-layer</div><div class="sc hi">95</div><div class="miss">llms.txt + agent-card + JSON-LD present</div></div>
+        <div class="row"><div class="nm">stripe.com</div><div class="sc mid">75</div><div class="miss">div-buttons, multiple h1, images without alt</div></div>
+        <div class="row"><div class="nm">vercel.com</div><div class="sc mid">70</div><div class="miss">30 div-buttons, multiple h1</div></div>
+        <div class="row"><div class="nm">anthropic.com</div><div class="sc lo">60</div><div class="miss">no llms.txt, no JSON-LD, div-buttons</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="eyebrow">pricing</span>
+        <h2>Pay once. <em>Own</em> it.</h2>
+        <p class="lead">Measure with LLM-Lens and use the ai-layer core forever, both free. Buy Pro or Agency once: each includes a year of updates and an offline key that never expires. No subscription, verified locally.</p>
+      </div>
+      <div class="ptable rv">
+        <div class="pr h"><div></div><div class="hc">LLM-Lens</div><div>ai-layer Free</div><div class="hl">Pro</div><div>Agency</div></div>
+        <div class="pr"><div>Price</div><div class="yesc">$0 local</div><div>$0</div><div class="yes">$49 once</div><div>$199 once</div></div>
+        <div class="pr"><div>AI comprehension score</div><div class="yesc">yes</div><div class="no">-</div><div class="no">-</div><div class="no">-</div></div>
+        <div class="pr"><div>Structure + JSON-LD fix, CI gate</div><div class="no">-</div><div class="yes">yes</div><div class="yes">yes</div><div class="yes">yes</div></div>
+        <div class="pr"><div>Deep generation + audit JSON</div><div class="no">-</div><div class="no">-</div><div class="yes">yes</div><div class="yes">yes</div></div>
+        <div class="pr"><div>Client-ready report + badge</div><div class="no">-</div><div class="no">-</div><div class="yes">yes</div><div class="yes">yes</div></div>
+        <div class="pr"><div>White-label (your brand + logo)</div><div class="no">-</div><div class="no">-</div><div class="no">-</div><div class="yes">yes</div></div>
+        <div class="pr"><div>Competitor comparison</div><div class="no">-</div><div class="no">-</div><div class="no">-</div><div class="yes">yes</div></div>
+        <div class="pr"><div>Unlimited client sites + resell rights</div><div class="no">-</div><div class="no">-</div><div class="no">-</div><div class="yes">yes</div></div>
+      </div>
+      <div class="ptable-m">
+        <div class="pcard"><h4>LLM-Lens</h4><div class="amt" style="color:var(--cool)">$0 local</div><p style="color:var(--muted);font-size:14px">AI comprehension score, render-diff, fully local.</p></div>
+        <div class="pcard"><h4>ai-layer Free</h4><div class="amt">$0</div><p style="color:var(--muted);font-size:14px">Structure + JSON-LD fix, audit, CI gate.</p></div>
+        <div class="pcard" style="border-color:var(--lime)"><h4>Pro</h4><div class="amt" style="color:var(--lime)">$49 once</div><p style="color:var(--muted);font-size:14px">Deep generation, audit JSON, client-ready report + badge.</p></div>
+        <div class="pcard"><h4>Agency</h4><div class="amt">$199 once</div><p style="color:var(--muted);font-size:14px">Unlimited client sites, white-label, competitor comparison, resell rights.</p></div>
+      </div>
+      <div class="cta-row rv" style="margin-top:30px">
+        <a class="btn btn-primary" href="https://polar.sh/ai-layer/pro">Buy Pro</a>
+        <a class="btn btn-primary" href="https://polar.sh/ai-layer/agency">Buy Agency</a>
+        <a class="btn btn-ghost" href="https://github.com/nicolasworoszylo-jpg">Start free</a>
+      </div>
+      <p class="lead" style="font-size:14px;margin-top:14px"><b style="color:var(--lime)">Guarantee:</b> if a fix does not raise your AI readiness score, it does not ship, and if it does not move for you, email us for a full refund. Have a discount code? Apply it at checkout.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="eyebrow">faq</span><h2>Questions</h2></div>
+      <div class="rv" style="margin-top:30px">
+        <details open><summary>How do the two tools work together?</summary><div class="bd">LLM-Lens tells you what is wrong: how much AI sees, whether it understands the page, whether it would cite you. ai-layer fixes the structural causes, llms.txt, agent-card, MCP, JSON-LD, semantic HTML, and a CI gate keeps it fixed. Measure, fix, measure again.</div></details>
+        <details><summary>Do they send my data anywhere?</summary><div class="bd">No. Both run entirely on your own machine. LLM-Lens uses local models through Ollama with zero external API calls; ai-layer runs on your infra or CI. No SaaS, no account, no telemetry.</div></details>
+        <details><summary>Why does AI not see my React site?</summary><div class="bd">Major AI crawlers do not execute JavaScript, so a client-rendered SPA serves them an empty shell. LLM-Lens render-diff measures exactly how much content AI sees versus a browser, and ai-layer plus server rendering closes the gap.</div></details>
+        <details><summary>Is llms.txt actually worth it?</summary><div class="bd">Honestly, not for AI search ranking. As of 2026 the major AI search crawlers ignore /llms.txt. It is genuinely useful for developer agents like Cursor and Claude Code pointed at your docs, so ai-layer still generates it, as a bonus. The levers that move AI citations are structure, Schema.org JSON-LD, server rendering and citation-worthy content, and that is what ai-layer fixes first.</div></details>
+        <details><summary>I run an agency. Why buy this instead of a SaaS?</summary><div class="bd">One $199 Agency license covers unlimited client sites with resell rights, versus $400-828 a month metered per domain. Reports are white-label (your brand and logo), include a competitor comparison and a before/after proof, and everything runs locally so your clients' URLs never leave your machine. Buy once, includes a year of updates, key never expires.</div></details>
+        <details><summary>What does each cost?</summary><div class="bd">LLM-Lens is free and local. The ai-layer core is MIT and free forever. Pro is a one-time $49 for one site (full fix engine plus the client-ready report and badge). Agency is a one-time $199 for unlimited client sites, white-label, competitor comparison and resell rights. Each purchase includes a year of updates; the offline key never expires. No subscription.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / QUESTIONNAIRE -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="eyebrow">talk to us</span>
+        <h2>Tell us about <em>your</em> site</h2>
+        <p class="lead">A few quick questions. We will take a first look and reply with where you stand and what to fix.</p></div>
+      <form class="inq rv" action="/api/inquiry" method="post" novalidate>
+        <div class="fgrid">
+          <div class="field"><label for="i-name">Name</label><input id="i-name" name="name" type="text" required autocomplete="name" placeholder="Ada Lovelace"></div>
+          <div class="field"><label for="i-email">Work email</label><input id="i-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com"></div>
+          <div class="field"><label for="i-website">Website to make AI-ready</label><input id="i-website" name="website" type="url" inputmode="url" placeholder="https://your-site.com"></div>
+          <div class="field"><label for="i-interest">I am interested in</label>
+            <select id="i-interest" name="interest">
+              <option value="not-sure">Not sure yet</option>
+              <option value="llm-lens">LLM-Lens (measure)</option>
+              <option value="ai-layer-pro">ai-layer Pro</option>
+              <option value="team">Team / agency</option>
+            </select></div>
+          <div class="field"><label for="i-size">Team size</label>
+            <select id="i-size" name="size">
+              <option value="">Choose...</option>
+              <option value="solo">Just me</option>
+              <option value="2-10">2-10</option>
+              <option value="11-50">11-50</option>
+              <option value="50+">50+</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="i-message">What are you trying to achieve?</label>
+          <textarea id="i-message" name="message" rows="4" required placeholder="e.g. Our Next.js docs are invisible to ChatGPT, can you help us get cited?"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="i-company">Company (leave this empty)</label><input id="i-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="consent" for="i-consent"><input id="i-consent" name="consent" type="checkbox" required> I agree to the processing of my data to handle this inquiry, per the <a href="/privacy">Privacy Policy</a>.</label>
+        <div class="inq-foot">
+          <button class="btn btn-primary" type="submit">Send inquiry
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <span class="inq-status" id="i-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section style="border-top:none;padding-top:0">
+    <div class="wrap">
+      <div class="band rv">
+        <h2>Find out what AI <em>really</em> thinks of your site.</h2>
+        <p class="lead">One command, runs locally, free to start.</p>
+        <div class="cta-row" style="justify-content:center">
+          <a class="btn btn-primary" href="#products">Get the stack
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fin">
+    <div>Aireado: LLM-Lens + ai-layer. Built by <a href="https://github.com/nicolasworoszylo-jpg" style="color:var(--lime)">Aireado</a>.</div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap">
+      <a href="https://github.com/nicolasworoszylo-jpg/ai-layer">ai-layer</a>
+      <a href="https://github.com/nicolasworoszylo-jpg">LLM-Lens</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/cookies">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

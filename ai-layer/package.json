@@ -1,0 +1,109 @@
+{
+    "name": "ai-layer",
+    "version": "0.3.0",
+    "description": "Make any website AI-friendly in one command: fix the structure and Schema.org JSON-LD AI crawlers read, flag client-rendered pages, raise citation-worthiness, and prove it with a 0-100 audit. Self-hosted, MIT core.",
+    "type": "module",
+    "author": "Nicolas Woroszylo (Aireado)",
+    "license": "MIT",
+    "homepage": "https://github.com/nicolasworoszylo-jpg/ai-layer#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/nicolasworoszylo-jpg/ai-layer.git"
+    },
+    "bugs": {
+        "url": "https://github.com/nicolasworoszylo-jpg/ai-layer/issues"
+    },
+    "sideEffects": false,
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "files": [
+        "dist",
+        "bin",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE"
+    ],
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs",
+            "types": "./dist/index.d.ts"
+        },
+        "./next": {
+            "import": "./dist/middleware/next.js",
+            "require": "./dist/middleware/next.cjs",
+            "types": "./dist/middleware/next.d.ts"
+        },
+        "./express": {
+            "import": "./dist/middleware/express.js",
+            "require": "./dist/middleware/express.cjs",
+            "types": "./dist/middleware/express.d.ts"
+        },
+        "./edge": {
+            "import": "./dist/middleware/edge.js",
+            "require": "./dist/middleware/edge.cjs",
+            "types": "./dist/middleware/edge.d.ts"
+        },
+        "./cloudflare": {
+            "import": "./dist/middleware/cloudflare.js",
+            "require": "./dist/middleware/cloudflare.cjs",
+            "types": "./dist/middleware/cloudflare.d.ts"
+        }
+    },
+    "bin": {
+        "ai-layer": "./bin/ai-layer.mjs"
+    },
+    "scripts": {
+        "build": "tsup",
+        "dev": "tsup --watch",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:coverage": "vitest run --coverage",
+        "typecheck": "tsc --noEmit",
+        "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.10.2",
+        "@mozilla/readability": "^0.5.0",
+        "jsdom": "^26.0.0",
+        "turndown": "^7.2.0",
+        "zod": "^3.24.0"
+    },
+    "devDependencies": {
+        "@types/jsdom": "^21.1.7",
+        "@types/node": "^22.0.0",
+        "@types/turndown": "^5.0.5",
+        "@vitest/coverage-v8": "^2.1.9",
+        "tsup": "^8.3.0",
+        "typescript": "^5.7.0",
+        "vitest": "^2.1.0"
+    },
+    "peerDependencies": {
+        "express": ">=4",
+        "next": ">=14"
+    },
+    "peerDependenciesMeta": {
+        "next": {
+            "optional": true
+        },
+        "express": {
+            "optional": true
+        }
+    },
+    "keywords": [
+        "ai",
+        "llms",
+        "mcp",
+        "llms.txt",
+        "ai-friendly",
+        "readability",
+        "a2a"
+    ]
+}

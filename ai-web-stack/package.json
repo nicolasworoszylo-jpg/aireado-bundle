@@ -1,0 +1,18 @@
+{
+    "name": "ai-web-stack",
+    "version": "0.2.0",
+    "private": true,
+    "description": "Aireado orchestrator: measure with LLM-Lens, fix with ai-layer, and ship one white-label, client-ready AI Readiness report with before/after proof and competitor comparison.",
+    "type": "module",
+    "bin": {
+        "aiweb": "./cli/aiweb.mjs"
+    },
+    "scripts": {
+        "test": "node --test cli/lib/*.test.mjs",
+        "report": "node cli/aiweb.mjs report"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "license": "MIT"
+}
